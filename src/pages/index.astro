@@ -1,82 +1,259 @@
 ---
-// Home page (ADR-022): outcome-first headline, the record in three short paragraphs, what I hold a team to,
-// a short path, proof you can open, writing, contact. All copy lives in src/data/profile.ts.
+// Home page (ADR-022): outcome-first headline, the record, what I hold a team to, a short path, proof you can open,
+// writing, contact. All copy lives in src/data/profile.ts.
 // The short path is a walk, not a fifth proof item (ADR-022, ADR-023).
 import Base from "../layouts/Base.astro";
-import { profile } from "../data/profile";
+import { formatDate, profile, siteNotes, writing } from "../data/profile";
+
+// The leads are written as sentences in profile.ts; as headings they drop the full stop.
+const heading = (lead: string) => lead.replace(/\.$/, "");
+// The address itself is the label: a mailto link does nothing for a visitor without a mail app.
+const address = profile.links.email?.replace("mailto:", "");
+const latest = [
+  ...siteNotes.map((n) => ({ title: n.title, date: n.date, claim: n.claim, href: n.href })),
+  ...writing.map((p) => ({ title: p.title, date: p.date, claim: p.claim, href: p.url })),
+]
+  .sort((a, b) => b.date.localeCompare(a.date))
+  .slice(0, 3);
 ---
 
-<Base title={`${profile.name} · ${profile.headline}`} description={profile.description}>
-  <h1>{profile.headline}</h1>
-  <p class="intro">{profile.intro}</p>
+<Base layout="bleed" title={`${profile.name} · ${profile.headline}`} description={profile.description}>
+  <div class="band hero">
+    <div class="shell hero-grid">
+      <div>
+        <h1>{profile.headline}</h1>
+        <p class="intro">{profile.intro}</p>
+        <p class="opening">{profile.opening}</p>
+        <p class="contact">
+          {profile.links.email && <a class="button" href={profile.links.email} data-umami-event="contact-click">{address}</a>}
+          <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+          {profile.links.github && <a href={profile.links.github} rel="me">GitHub</a>}
+        </p>
+      </div>
+      <!-- [data-pulse] is filled at the edge with the same line as the footer (worker/pulse.ts). Not filled: the fallback stays. -->
+      <aside class="watch" aria-labelledby="watch-heading">
+        <h2 id="watch-heading">{profile.watch.heading}</h2>
+        <p class="status" data-pulse>{profile.watch.fallback}</p>
+        <dl>
+          {profile.watch.rows.map((r) => <div><dt>{r.label}</dt><dd>{r.value}</dd></div>)}
+        </dl>
+        <p class="watch-link"><a href={profile.watch.link.href}>{profile.watch.link.label} →</a></p>
+      </aside>
+    </div>
+    <!-- The wordmark's heartbeat, drawn once across the page. Decoration, not a reading. -->
+    <svg class="trace" viewBox="0 0 1440 90" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <path pathLength="1" d="M0 52H250l16-22 20 48 18-66 18 60 12-20H690l16-22 20 48 18-66 18 60 12-20H1130l16-22 20 48 18-66 18 60 12-20H1440" />
+    </svg>
+  </div>
 
-  {profile.story.map((line) => <p>{line}</p>)}
-  <p><strong>{profile.principles.lead}</strong> {profile.principles.text}</p>
-  <p><strong>{profile.aim.lead}</strong> {profile.aim.text} <a href="/notes/this-site-as-a-product/">How I run this site as a product →</a></p>
+  <section class="part">
+    <div class="shell">
+      <h2>Experience</h2>
+      <div class="record">
+        {
+          profile.record.map((r) => (
+            <article>
+              <h3>{r.org}</h3>
+              <p class="via">{r.via}</p>
+              <dl class="figures">
+                {r.figures.map((f) => <div><dt>{f.label}</dt><dd>{f.value}</dd></div>)}
+              </dl>
+              <p>{r.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
 
-  <h2>{profile.shortPath.heading}</h2>
-  <p>{profile.shortPath.lede}</p>
-  <ol class="path">
-    {
-      profile.shortPath.steps.map((step) => (
-        <li>
-          <a href={step.href}>{step.label}</a>
-          {": "}
-          {step.text}
-        </li>
-      ))
-    }
-  </ol>
+  <section class="part tint">
+    <div class="shell">
+      <h2>{heading(profile.principles.lead)}</h2>
+      <ul class="points">
+        {profile.principles.points.map((x) => <li>{x}</li>)}
+      </ul>
+      <p class="aim"><strong>{profile.aim.lead}</strong> {profile.aim.text} <a href="/notes/this-site-as-a-product/">How I run this site as a product →</a></p>
+    </div>
+  </section>
 
-  <h2>Proof you can open</h2>
-  <ul class="proof">
-    {
-      profile.proof.map((x) => (
-        <li class="card">
-          <h3>
-            {x.title}
-            {"chip" in x && x.chip && <span class="chip">{x.chip}</span>}
-          </h3>
-          <p>{x.text}</p>
-          {"scope" in x && x.scope && <p class="scope">Scope: {x.scope}</p>}
-          <p class="actions">
-            {x.links.map((l, i) => (
-              <>
-                {i > 0 && <span class="sep" aria-hidden="true"> · </span>}
-                <a class={i === 0 ? "primary" : undefined} href={l.href}>{l.label}</a>
-              </>
-            ))}
-          </p>
-        </li>
-      ))
-    }
-  </ul>
+  <section class="part">
+    <div class="shell">
+      <h2>{profile.shortPath.heading}</h2>
+      <p class="lede">{profile.shortPath.lede}</p>
+      <ol class="path">
+        {
+          profile.shortPath.steps.map((step) => (
+            <li>
+              <a href={step.href}>{step.label}</a>
+              <p>{step.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
 
-  <h2>Writing</h2>
-  <p>{profile.writingBlurb} <a href="/notes/">Read the notes and essays →</a></p>
+  <section class="part tint">
+    <div class="shell">
+      <h2>Proof you can open</h2>
+      <ul class="proof">
+        {
+          profile.proof.map((x) => (
+            <li class="card">
+              <ol class="flow" aria-label="How it flows">
+                {x.flow.map((f) => <li>{f}</li>)}
+              </ol>
+              <div class="card-body">
+                <h3>
+                  {x.title}
+                  {"chip" in x && x.chip && <span class="chip">{x.chip}</span>}
+                </h3>
+                <p>{x.text}</p>
+                {"scope" in x && x.scope && <p class="scope">Scope: {x.scope}</p>}
+                <p class="actions">
+                  {x.links.map((l, i) => <a class={i === 0 ? "primary" : undefined} href={l.href}>{l.label}</a>)}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
 
-  <p class="links">
-    {profile.links.resume && <><a href={profile.links.resume} data-umami-event="resume-download">Résumé (PDF)</a> · </>}
-    {profile.links.email && <><a href={profile.links.email} data-umami-event="contact-click">Email</a> · </>}
-    <a href={profile.links.linkedin} rel="me">LinkedIn</a>
-    {profile.links.github && <> · <a href={profile.links.github} rel="me">GitHub</a></>}
-  </p>
+  <section class="part">
+    <div class="shell writing">
+      <div>
+        <h2>Writing</h2>
+        <p>{profile.writingBlurb}</p>
+        <p><a href="/notes/">Read the notes and essays →</a></p>
+      </div>
+      <ul>
+        {
+          latest.map((p) => (
+            <li>
+              <time class="muted" datetime={p.date}>{formatDate(p.date)}</time>
+              <h3><a href={p.href}>{p.title}</a></h3>
+              <p>{p.claim}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band closing">
+    <div class="shell">
+      <h2>Contact</h2>
+      <p class="contact">
+        {profile.links.email && <a class="button" href={profile.links.email} data-umami-event="contact-click">{address}</a>}
+        <a href={profile.links.linkedin} rel="me">LinkedIn</a>
+        {profile.links.github && <a href={profile.links.github} rel="me">GitHub</a>}
+      </p>
+    </div>
+  </section>
 </Base>
 
 <style>
-  h1 { margin-bottom: 0.5rem; }
-  .intro { font-size: 1.1875rem; margin: 0 0 1.5rem; }
-  h2 { font-size: 1.125rem; margin: 2.5rem 0 0.75rem; }
-  .path { margin: 0.25rem 0 0; padding-left: 1.25rem; }
-  .path li { margin: 0.45rem 0; }
-  .proof { list-style: none; padding: 0; display: grid; gap: 1rem; }
-  .card { border: 1px solid var(--line); border-radius: 8px; padding: 1rem 1.25rem; }
-  .card h3 { margin: 0 0 0.35rem; font-size: 1rem; }
-  .card p { margin: 0.3rem 0; }
-  .chip { display: inline-block; margin-left: 0.5rem; padding: 0 0.45rem; border: 1px solid var(--good); border-radius: 999px; color: var(--good); font-size: 0.75rem; font-weight: 600; line-height: 1.5; vertical-align: 0.1rem; }
-  .scope { color: var(--muted); font-size: 0.9375rem; }
-  .actions { margin-top: 0.6rem !important; font-size: 0.9375rem; }
-  .actions .primary { font-weight: 600; }
-  .sep { color: var(--muted); }
-  .links { margin: 2.5rem 0 0; word-spacing: 0.15em; line-height: 2; }
+  /* Opening */
+  .hero { position: relative; overflow: hidden; padding-block: 4.5rem 8rem; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 3rem 4rem; align-items: center; position: relative; z-index: 1; }
+  .hero h1 { font-size: clamp(2.375rem, 1.4rem + 3.9vw, 4rem); line-height: 1.04; letter-spacing: -0.035em; margin: 0 0 1.25rem; }
+  .intro { font-size: clamp(1.1875rem, 1.05rem + 0.6vw, 1.4375rem); line-height: 1.45; max-width: 36rem; margin: 0; }
+  .opening { color: var(--muted); max-width: 36rem; margin: 0.75rem 0 0; }
+  .contact { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem; margin: 0; }
+  .hero .contact { margin-top: 2rem; }
+  .button { padding: 0.65rem 1.2rem; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .button:hover { background: var(--fg); }
+
+  .watch { padding: 1.5rem 1.6rem; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .watch h2 { font-size: 1.0625rem; margin: 0 0 0.5rem; }
+  .watch .status { position: relative; margin: 0; padding-left: 1.2rem; color: var(--muted); font-size: 0.9375rem; line-height: 1.5; }
+  .watch .status::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.6rem; height: 0.6rem; border-radius: 50%; background: var(--muted); }
+  .watch .status[data-pulse-state="fresh"]::before { background: var(--good); }
+  .watch .status[data-pulse-state="degraded"]::before { background: var(--warn); }
+  .watch dl { margin: 1.1rem 0; }
+  .watch dl div { display: grid; grid-template-columns: 5rem 1fr; align-items: baseline; padding: 0.55rem 0; border-top: 1px solid var(--line); }
+  .watch dd { order: -1; margin: 0; font-size: 1.25rem; font-weight: 650; letter-spacing: -0.02em; }
+  .watch dt { color: var(--muted); font-size: 0.875rem; line-height: 1.4; }
+  .watch-link { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+
+  .trace { position: absolute; left: 0; bottom: 1rem; width: 100%; height: 5.6rem; }
+  .trace path { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; opacity: 0.55; stroke-dasharray: 1; animation: draw 2.4s ease-out both; }
+  @keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+  @media (prefers-reduced-motion: reduce) { .trace path { animation: none; } }
+
+  /* Sections */
+  .part { padding-block: 4.5rem; }
+  .tint { background: var(--surface); }
+  .part h2, .closing h2 { font-size: clamp(1.5rem, 1.3rem + 0.8vw, 2rem); line-height: 1.2; letter-spacing: -0.025em; margin: 0; }
+  .lede { margin: 0.5rem 0 0; color: var(--muted); }
+
+  .record { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 4rem; margin-top: 2rem; }
+  /* Subgrid keeps the two records level: name, client, figures, text. */
+  .record article { display: grid; grid-row: span 4; grid-template-rows: subgrid; }
+  .record h3 { font-size: 1.25rem; line-height: 1.3; margin: 0; }
+  .record p { margin: 0; }
+  .record .via { color: var(--muted); font-size: 0.9375rem; }
+  .figures { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin: 1.25rem 0; padding: 1.1rem 0; border-block: 1px solid var(--line); }
+  .figures div { display: flex; flex-direction: column; }
+  .figures dd { order: -1; margin: 0; color: var(--accent); font-size: 2.75rem; font-weight: 700; line-height: 1.1; letter-spacing: -0.04em; }
+  .figures dt { color: var(--muted); font-size: 0.9375rem; line-height: 1.4; }
+
+  .points { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 4rem; }
+  .points li { padding-top: 1.1rem; border-top: 2px solid var(--accent); font-size: 1.1875rem; line-height: 1.5; }
+  .aim { margin: 2.75rem 0 0; }
+
+  .path { list-style: none; counter-reset: step; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; }
+  .path li { counter-increment: step; position: relative; }
+  .path li::before { content: counter(step); display: grid; place-items: center; width: 2.1rem; height: 2.1rem; margin-bottom: 0.9rem; border-radius: 50%; background: var(--accent); color: var(--bg); font-weight: 650; font-size: 0.9375rem; }
+  /* The line that makes it a path: from each number to the next. */
+  .path li:not(:last-child)::after { content: ""; position: absolute; top: 1.05rem; left: 2.85rem; right: -1.25rem; height: 1px; background: var(--accent); opacity: 0.4; }
+  .path a { font-weight: 650; }
+  .path p::first-letter { text-transform: uppercase; }
+  .path p { margin: 0.35rem 0 0; font-size: 0.9375rem; line-height: 1.55; }
+
+  .proof { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem; }
+  .card { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+  .flow { list-style: none; margin: 0; padding: 1.1rem 1.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0; background: var(--band); color: #f2f7fa; font-size: 0.875rem; font-weight: 600; line-height: 1.4; }
+  .flow li:not(:last-child)::after { content: "→" / ""; margin-inline: 0.6rem; color: #8fc6ec; }
+  .card-body { flex: 1; display: flex; flex-direction: column; padding: 1.5rem 1.75rem 1.6rem; }
+  .card h3 { display: flex; align-items: center; gap: 0.65rem; margin: 0 0 0.6rem; font-size: 1.3125rem; line-height: 1.3; }
+  .card p { margin: 0 0 0.75rem; font-size: 1rem; }
+  .chip { padding: 0 0.55rem; border: 1px solid var(--good); border-radius: 999px; color: var(--good); font-size: 0.75rem; font-weight: 600; letter-spacing: 0; line-height: 1.6; }
+  .card .scope { color: var(--muted); font-size: 0.9375rem; }
+  /* Pinned to the card's foot so the links line up across a row. */
+  .card .actions { display: flex; flex-wrap: wrap; gap: 0.35rem 1.25rem; margin: auto 0 0; padding-top: 0.5rem; font-size: 0.9375rem; }
+  .actions .primary { font-weight: 650; }
+
+  .writing { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 1.5rem 4rem; }
+  .writing ul { list-style: none; margin: 0; padding: 0; }
+  .writing li { padding: 1.25rem 0; border-top: 1px solid var(--line); }
+  .writing li:first-child { padding-top: 0; border-top: 0; }
+  .writing time { font-size: 0.875rem; }
+  .writing h3 { font-size: 1.1875rem; line-height: 1.35; margin: 0.15rem 0 0; }
+  .writing h3 a { color: var(--fg); text-decoration: none; }
+  .writing h3 a:hover { text-decoration: underline; }
+  .writing li p { margin: 0.25rem 0 0; }
+
+  .closing { padding-block: 3.25rem; }
+  .closing .shell { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.25rem 3rem; }
+
+  @media (max-width: 860px) {
+    .hero { padding-block: 2.5rem 7rem; }
+    .hero-grid, .record, .points, .proof, .writing { grid-template-columns: minmax(0, 1fr); }
+    .part { padding-block: 3rem; }
+    .record article + article { margin-top: 2.5rem; }
+    .points { gap: 1.5rem; }
+    .path { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .path li { padding-left: 3.1rem; }
+    .path li::before { position: absolute; left: 0; top: 0; margin: 0; }
+    .path li:not(:last-child)::after { top: 2.6rem; bottom: -1rem; left: 1.05rem; right: auto; width: 1px; height: auto; }
+    .flow { padding-inline: 1.25rem; }
+    .card-body { padding: 1.25rem; }
+  }
+  @media (max-width: 480px) {
+    .contact { column-gap: 0.95rem; }
+    .button { padding-inline: 0.9rem; }
+  }
 </style>

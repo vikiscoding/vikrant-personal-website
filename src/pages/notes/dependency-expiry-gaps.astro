@@ -9,9 +9,9 @@ import Base from "../../layouts/Base.astro";
   title="Dependencies we couldn't see, and the one inside the checker · vikrantsingh.fyi"
   description="This site lists everything that can expire and take it down. Two entries couldn't be read, so the page said so. Closing them found a third: the checker's own dependency."
 >
-  <p class="kicker"><time datetime="2026-10-04">4 October 2026</time> · Open risks, closed the same evening. Not an incident</p>
-  <h1>Dependencies we couldn't see, and the one inside the checker</h1>
-  <p class="deck">
+  <p slot="head" class="kicker"><time datetime="2026-10-04">4 October 2026</time> · Open risks, closed the same evening. Not an incident</p>
+  <h1 slot="head">Dependencies we couldn't see, and the one inside the checker</h1>
+  <p slot="head" class="deck">
     This site lists everything that can expire and take it down. Two entries couldn't be read, so the page said so
     instead of showing them as fine. Closing them turned up a third, inside the checker itself.
   </p>
@@ -132,9 +132,6 @@ import Base from "../../layouts/Base.astro";
 </Base>
 
 <style>
-  .kicker { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
-  .deck { font-size: 1.0625rem; margin: 0 0 0.5rem; }
-  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
   .small { font-size: 0.875rem; }
   .facts { display: grid; gap: 0.35rem 1.5rem; grid-template-columns: max-content 1fr; margin: 1.25rem 0 0; font-size: 0.9375rem; }
   .facts div { display: contents; }

@@ -7,8 +7,8 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Play · vikrantsingh.fyi" description="Two games on this site: multiplayer Ludo and Pulse run, a 30-second runner. Both feed the Live reliability page.">
-  <h1>Play</h1>
-  <p class="lede">Two games. Both are real traffic for this site's <a href="/reliability/">Live reliability</a> page.</p>
+  <h1 slot="head">Play</h1>
+  <p slot="head" class="deck">Two games. Both are real traffic for this site's <a href="/reliability/">Live reliability</a> page.</p>
   <ul class="games">
     <li class="game-card">
       <h2>Ludo</h2>
@@ -47,13 +47,12 @@ import Base from "../layouts/Base.astro";
 </Base>
 
 <style>
-  .lede { margin-top: -0.25rem; }
-  .games { list-style: none; padding: 0; margin: 1.25rem 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
-  .game-card { border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.4rem; background: var(--surface); }
+  .games { list-style: none; padding: 0; margin: 0 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem; }
+  .game-card { border: 1px solid var(--line); border-radius: 10px; padding: 1.35rem 1.4rem; display: flex; flex-direction: column; gap: 0.5rem; background: var(--card); }
   .game-card h2 { margin: 0; font-size: 1.25rem; }
   .game-card p { margin: 0; font-size: 0.9375rem; }
-  .game-card .measures { color: var(--muted); font-size: 0.8125rem; }
-  .go { margin-top: auto; align-self: flex-start; padding: 0.55rem 1rem; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 650; text-decoration: none; }
+  .game-card .measures { color: var(--muted); font-size: 0.875rem; margin-bottom: auto; }
+  .go { margin-top: 0.6rem; align-self: flex-start; padding: 0.55rem 1rem; border-radius: 8px; background: var(--accent); color: var(--bg); font-weight: 650; text-decoration: none; }
   .go:hover { text-decoration: underline; }
   .section { scroll-margin-top: 1rem; }
   .stage { margin: 1.5rem 0 0.5rem; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--surface); }

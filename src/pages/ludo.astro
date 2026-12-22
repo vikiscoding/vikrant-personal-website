@@ -6,8 +6,8 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Ludo · vikrantsingh.fyi" description="Ludo against server bots or with friends on a shared link. Every move is timed by the server.">
-  <h1>Ludo</h1>
-  <p>
+  <h1 slot="head">Ludo</h1>
+  <p slot="head" class="deck">
     Play against three server bots, or send friends a link. Every roll and move is decided and timed on the server, so
     the game also measures how long an interaction really takes; the results appear on{" "}
     <a href="/reliability/#ludo">Live reliability</a>.
@@ -159,7 +159,7 @@ import Base from "../layouts/Base.astro";
     position: relative;
     left: 50%;
     transform: translateX(-50%);
-    margin: 1.5rem 0;
+    margin: 0 0 1.5rem;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: var(--bg);

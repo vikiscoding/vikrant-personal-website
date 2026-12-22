@@ -5,10 +5,10 @@ import Base from "../../layouts/Base.astro";
 import "../../styles/dashboard.css";
 ---
 
-<Base title="Failure history · vikrantsingh.fyi" description="Every failure this site's own checks have recorded, newest first, with game days marked.">
-  <p><a href="/reliability/">← Live reliability</a></p>
-  <h1>Failure history</h1>
-  <p>
+<Base layout="wide" title="Failure history · vikrantsingh.fyi" description="Every failure this site's own checks have recorded, newest first, with game days marked.">
+  <p slot="head" class="page-back"><a href="/reliability/">← Live reliability</a></p>
+  <h1 slot="head">Failure history</h1>
+  <p slot="head" class="deck">
     Every failure the site's own checks have recorded, newest first: the scheduled job, the heartbeat and page
     requests. Planned game days are marked. The games' own records are on <a href="/reliability/#ludo">Live reliability</a>.
   </p>

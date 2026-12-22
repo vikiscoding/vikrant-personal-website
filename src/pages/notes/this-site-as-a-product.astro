@@ -10,9 +10,9 @@ const ADR = "https://github.com/vikiscoding/vikrant-personal-website/blob/main/d
   title="This site as a product: what I built, what I didn't, and what's next · vikrantsingh.fyi"
   description="A solo build, run like a product: who it's for, the constraints, the decisions and what each one ruled out, what I won't build, the one thing I'd undo, and why it's now done building but not done running."
 >
-  <p class="kicker"><time datetime="2026-10-05">5 October 2026</time> · How I run this site as a product</p>
-  <h1>This site as a product: what I built, what I didn't, and what's next</h1>
-  <p class="deck">
+  <p slot="head" class="kicker"><time datetime="2026-10-05">5 October 2026</time> · How I run this site as a product</p>
+  <h1 slot="head">This site as a product: what I built, what I didn't, and what's next</h1>
+  <p slot="head" class="deck">
     A CV says I can run operations and build things. This site is meant to show it, and to show the judgement behind
     it: what to build, what to leave out, and when to stop.
   </p>
@@ -106,9 +106,6 @@ const ADR = "https://github.com/vikiscoding/vikrant-personal-website/blob/main/d
 </Base>
 
 <style>
-  .kicker { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
-  .deck { font-size: 1.0625rem; margin: 0 0 0.5rem; }
-  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
   ul { padding-left: 1.2rem; }
   li { margin: 0.3rem 0; }
   table { width: 100%; border-collapse: collapse; font-size: 0.9375rem; }

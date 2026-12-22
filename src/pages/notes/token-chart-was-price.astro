@@ -10,9 +10,9 @@ import Base from "../../layouts/Base.astro";
   title="Has AI token usage plateaued? No. Spending has. · vikrantsingh.fyi"
   description="A team burned through its coding budget in weeks. The model was cheaper. The agents were longer. Online, people pointed at a falling chart and said demand had peaked. The chart was a price index."
 >
-  <p class="kicker"><time datetime="2026-11-09">9 November 2026</time> · Essay · 5 min read</p>
-  <h1>Has AI token usage plateaued? No. Spending has.</h1>
-  <p class="deck">
+  <p slot="head" class="kicker"><time datetime="2026-11-09">9 November 2026</time> · Essay · 5 min read</p>
+  <h1 slot="head">Has AI token usage plateaued? No. Spending has.</h1>
+  <p slot="head" class="deck">
     A team burned through its coding budget in weeks. The model was cheaper. The agents were longer. Online, people
     pointed at a falling chart and said demand had peaked. The chart was a price index.
   </p>
@@ -165,12 +165,9 @@ import Base from "../../layouts/Base.astro";
 </Base>
 
 <style>
-  .kicker { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
-  .deck { font-size: 1.0625rem; margin: 0 0 0.5rem; }
-  .answer { border-left: 3px solid var(--fg); padding: 0.35rem 0 0.35rem 0.9rem; margin: 1.25rem 0 0; }
+  .answer { border-left: 3px solid var(--fg); padding: 0.35rem 0 0.35rem 0.9rem; margin: 0; }
   .answer p { margin: 0; }
-  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
-  h3 { font-size: 1rem; margin: 1.5rem 0 0.4rem; }
+  h3 { font-size: 1.125rem; margin: 1.75rem 0 0.4rem; }
   .small { font-size: 0.875rem; }
   ul, .sources { padding-left: 1.2rem; }
   li { margin: 0.4rem 0; }

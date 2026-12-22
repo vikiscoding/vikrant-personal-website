@@ -5,8 +5,8 @@ import Base from "../../layouts/Base.astro";
 ---
 
 <Base title="How this site is run · vikrantsingh.fyi">
-  <h1>How this site is run</h1>
-  <p>
+  <h1 slot="head">How this site is run</h1>
+  <p slot="head" class="deck">
     A static page on a CDN almost never goes down, so an uptime number for it proves nothing. This site has one small
     dynamic path, so there is something real to operate.
   </p>

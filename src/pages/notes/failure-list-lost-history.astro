@@ -9,9 +9,9 @@ import Base from "../../layouts/Base.astro";
   title="The failure list that lost its history · vikrantsingh.fyi"
   description="The reliability page stopped showing two game days and an outage. Nothing was lost; a shared cap on one read hid them. What I saw, the cause, and the fix."
 >
-  <p class="kicker"><time datetime="2026-10-04">4 October 2026</time> · Display bug, no data lost</p>
-  <h1>The failure list that lost its history</h1>
-  <p class="deck">The reliability page stopped showing two game days and an outage. Nothing was lost. One read had a cap, and the wrong records filled it.</p>
+  <p slot="head" class="kicker"><time datetime="2026-10-04">4 October 2026</time> · Display bug, no data lost</p>
+  <h1 slot="head">The failure list that lost its history</h1>
+  <p slot="head" class="deck">The reliability page stopped showing two game days and an outage. Nothing was lost. One read had a cap, and the wrong records filled it.</p>
 
   <h2>Summary</h2>
   <p>
@@ -95,9 +95,6 @@ import Base from "../../layouts/Base.astro";
 </Base>
 
 <style>
-  .kicker { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
-  .deck { font-size: 1.0625rem; margin: 0 0 0.5rem; }
-  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
   .small { font-size: 0.875rem; }
   .facts { display: grid; gap: 0.35rem 1.5rem; grid-template-columns: max-content 1fr; margin: 1.25rem 0 0; font-size: 0.9375rem; }
   .facts div { display: contents; }
