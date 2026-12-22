@@ -54,7 +54,7 @@ import Base from "../../layouts/Base.astro";
 
   <h3>Volume: still compounding</h3>
   <p>Google’s API traffic is the clearest volume number. Tokens per minute more than quadrupled in a year.</p>
-  <div class="scroll"><table>
+  <div class="scroll"><table class="quarters">
     <caption>
       <strong>Google API tokens per minute, Q3 2025 to Q3 2026: 4.6×</strong>
       <span class="small muted">Billions of tokens per minute. Figures between points are growth over the prior quarter.</span>
@@ -180,5 +180,8 @@ import Base from "../../layouts/Base.astro";
   tbody th { font-weight: 500; }
   .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
   .sources { font-size: 0.9375rem; }
+  .sources a { display: inline-block; padding-block: 0.2rem; }
+  @media (max-width: 600px) { .num { white-space: normal; } }
+  .quarters tbody th { white-space: nowrap; }
   .more { margin-top: 2rem; font-size: 0.9375rem; }
 </style>

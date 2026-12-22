@@ -180,8 +180,8 @@ export const profile = {
     text: "Owning a product team end to end: the build as well as the run.",
   },
   // Minute walk above "Proof you can open". Not a fifth proof item (ADR-022, ADR-023): these four links
-  // already exist. "Early readings" because the first 30-day window is still open (completes 30 Oct 2026);
-  // this line must not read as a finished error budget. The free-tier line does not call that event an outage:
+  // already exist. "Still early readings" came off on 21 Dec 2026: the dashboard now covers a full 30-day window.
+  // The free-tier line does not call that event an outage:
   // pages kept serving, and capacity is not paged (incident of 2 Oct 2026).
   shortPath: {
     heading: "A short path",
@@ -190,7 +190,7 @@ export const profile = {
       {
         label: "Live reliability",
         href: "/reliability/",
-        text: "this site's own SLOs and error budgets (still early readings) and recent failures.",
+        text: "this site's own SLOs, error budgets and recent failures.",
       },
       {
         label: "When the write budget ran out",

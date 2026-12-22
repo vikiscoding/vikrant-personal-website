@@ -157,8 +157,8 @@ function strip(days: DayRow[], now: number): string {
     ${line("pulse")}${line("ticker")}
     <p class="dash-strip-axis dash-small dash-muted"><span>${keys[0]}</span><span>today</span></p>
     <p class="dash-legend dash-small dash-muted">
-      <span data-state="good"></span>no failures <span data-state="warn"></span>some failures, objective met
-      <span data-state="bad"></span>objective missed that day <span data-state="none"></span>no data
+      <i class="dash-key"><span data-state="good"></span>no failures</i><i class="dash-key"><span data-state="warn"></span>some failures, objective met</i>
+      <i class="dash-key"><span data-state="bad"></span>objective missed that day</i><i class="dash-key"><span data-state="none"></span>no data</i>
     </p>
   </section>`;
 }

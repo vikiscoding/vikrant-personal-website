@@ -14,9 +14,11 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
 ACCENT = (31, 95, 139)  # --accent (light theme)
-BG = (251, 251, 249)  # --bg
-FG = (27, 27, 26)  # --fg
-MUTED = (93, 93, 88)  # --muted
+# The share image uses the site's blue band (Base.astro, .band).
+BAND = (15, 47, 71)  # --band
+BAND_FG = (242, 247, 250)  # .band --fg
+BAND_MUTED = (174, 198, 214)  # .band --muted
+TRACE = (85, 130, 162)  # .band --accent at the homepage trace's 55%
 FONTS = Path("C:/Windows/Fonts")
 
 # The heartbeat glyph, in a 64-unit box: a flat line with one beat. Shared by every size.
@@ -66,21 +68,21 @@ def wrap(draw: ImageDraw.ImageDraw, text: str, font: ImageFont.FreeTypeFont, wid
 
 def share_image() -> Image.Image:
     W, H, M = 1200, 630, 88
-    img = Image.new("RGB", (W, H), BG)
+    img = Image.new("RGB", (W, H), BAND)
     d = ImageDraw.Draw(img)
     img.paste(glyph(76), (M, 84), glyph(76))
     bold = ImageFont.truetype(str(FONTS / "segoeuib.ttf"), 78)
     regular = ImageFont.truetype(str(FONTS / "segoeui.ttf"), 44)
     small = ImageFont.truetype(str(FONTS / "segoeui.ttf"), 30)
-    d.text((M, 196), "Vikrant Singh", font=bold, fill=FG)
+    d.text((M, 196), "Vikrant Singh", font=bold, fill=BAND_FG)
     y = 310
     for line in wrap(d, headline(), regular, W - 2 * M):
-        d.text((M, y), line, font=regular, fill=FG)
+        d.text((M, y), line, font=regular, fill=BAND_FG)
         y += 58
-    # Faint heartbeat trace above the footer: the site's theme, not decoration for its own sake.
-    base, beat = 520, [(0, 0), (380, 0), (410, -40), (440, 36), (468, -18), (490, 0), (W - 2 * M, 0)]
-    d.line([(M + x, base + yy) for x, yy in beat], fill=(205, 219, 229), width=4, joint="curve")
-    d.text((M, 552), "vikrantsingh.fyi  ·  Live reliability  ·  Incident desk  ·  Writing", font=small, fill=MUTED)
+    # The homepage's heartbeat trace, edge to edge.
+    base, beat = 478, [(0, 0), (700, 0), (722, -30), (749, 36), (774, -56), (799, 27), (815, 0), (W, 0)]
+    d.line([(x, base + yy) for x, yy in beat], fill=TRACE, width=4, joint="curve")
+    d.text((M, 552), "vikrantsingh.fyi  ·  Live reliability  ·  Incident desk  ·  Writing", font=small, fill=BAND_MUTED)
     return img
 
 

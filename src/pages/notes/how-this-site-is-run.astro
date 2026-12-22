@@ -1,6 +1,6 @@
 ---
 // Public-facing version of docs/slo.md.
-// Present tense since 30 Sep 2026 (heartbeat + probe live). Game day 1 postmortem linked 1 Oct 2026. After 30 Oct 2026: add SLO numbers.
+// Present tense since 30 Sep 2026 (heartbeat + probe live). Game day 1 postmortem linked 1 Oct 2026. First-window numbers added 21 Dec 2026, from GET /api/slo?days=90 (30 Sep to 29 Oct).
 import Base from "../../layouts/Base.astro";
 ---
 
@@ -22,7 +22,7 @@ import Base from "../../layouts/Base.astro";
     <li>Everything that can expire and take the site down is listed on the dashboard, with its date read every day from the service that issued it. Reminders reach me by email at 90, 60 and 30 days, and close themselves once fixed. <a href="/notes/dependency-expiry-gaps/">Dependencies we couldn't see</a> (4 October 2026).</li>
     <li>If the site's own records can't be written, nothing pages anyone and nothing is lost: every reading is also logged, and missed readings are rebuilt from the logs on the next healthy run.</li>
   </ul>
-  <p>Status: the heartbeat and the external probe have been running since 30 September 2026. The first 30-day SLO numbers come after that window closes.</p>
+  <p>Status: the heartbeat and the external probe have been running since 30 September 2026. The first 30-day window closed on 29 October with both objectives met: 99.95% of outside checks passed (objective 99%), and 99.72% of scheduled runs succeeded (objective 98%).</p>
   <p><a href="/reliability/">See the live reliability dashboard →</a></p>
 
   <h2>How it's built</h2>
