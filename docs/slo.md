@@ -1,6 +1,15 @@
 # SLOs
 
-Status: **draft targets**, measured since 30 Sep 2026. Revisit after the first 30-day window (30 Oct 2026). Never tighten a target that has not been met.
+Status: **draft targets**, measured since 30 Sep 2026. The first 30-day window met both; whether to tighten them is the owner's decision. Never tighten a target that has not been met.
+
+**First window, 30 Sep to 29 Oct 2026** (from `/api/slo?days=90`, read 21 Dec 2026):
+
+| | Good | Of | Result | Objective | Budget used |
+| --- | --- | --- | --- | --- | --- |
+| Outside checks, as recorded by the site | 8,396 | 8,400 | 99.95% | 99.0% | 4 of 86 |
+| Scheduled job (SLO-2) | 4,776 | 4,789 | 99.72% | 98.0% | 13 of 86 |
+
+SLO-1's official figure is the outside monitor's own 30-day uptime, which also counts checks that never reached the site. It has not been saved here for this window.
 
 Window: rolling 30 days. Sources: **black-box** (external probe) and **white-box** (the SLI ledger, a Durable Object written by `worker/log.ts`; Analytics Engine dataset `site_sli` as well once it is enabled).
 
@@ -28,7 +37,7 @@ Window: rolling 30 days. Sources: **black-box** (external probe) and **white-box
 | --- | --- |
 | Page degraded rate (`op=page`, `outcome=degraded` / all) | Volume depends on visitors and crawlers. Promote once it exceeds about 1,000 events a month. |
 | Page Worker time p95 (`op=page`, `double2`) | Same reason. Page speed stays a CI budget (L2). |
-| **Server path (Ludo, ADR-026):** connection success (proposed 99.5%), action latency (≤ 100 ms server time, human actions only; proposed 99%), bot turn lag (one check per run of bot turns, every step ≤ 250 ms late; proposed 99%; split out in schema v2, 3 Oct 2026), round-trip time ≤ 300 ms (proposed 95%); lobby starts, turn timeouts and game completion tracked | Server-measured, so trustworthy, but volume depends on people playing. Promote to SLOs with budgets after a full 30-day window of real play. Details: [ludo-telemetry.md](ludo-telemetry.md) |
+| **Server path (Ludo, ADR-026):** connection success (proposed 99.5%), action latency (≤ 100 ms server time, human actions only; proposed 99%), bot turn lag (one check per run of bot turns, every step ≤ 250 ms late; proposed 99%; split out in schema v2, 3 Oct 2026), round-trip time ≤ 300 ms (proposed 95%); lobby starts, turn timeouts and game completion tracked | Server-measured, so trustworthy, but volume depends on people playing. Promote to SLOs with budgets after a full 30-day window of real play. Not ready on 21 Dec 2026: only 12 days have any play, and round-trip time (88.2%) and bot turn lag (98.97%) are under their proposed objectives. Details: [ludo-telemetry.md](ludo-telemetry.md) |
 | **Client path (Pulse run, ADR-015):** sessions, session error rate, frame time p95, jank rate (sessions with a frame over 50 ms) | Client-only and spoofable (public beacon). Shown as observations with the bound "Does not prove server capacity or ITSM readiness". Never an SLO or an alert |
 
 ## Error budget policy
@@ -52,7 +61,7 @@ What the budget is for: it says when reliability work comes before new features.
 - **Dependency failures** (GitHub timeouts, as on 3 Oct 2026): the users see them all the same. The response is a design change, such as a retry or a looser timeout, not an exemption. `TODO` confirm.
 - **Planned game days:** they spend real budget and are recorded with their `fault`. That is why a game day needs 50% left before it starts. `TODO` confirm counted, not exempted.
 
-**Review.** Each monthly reliability note (first on 30 Oct 2026) says the level each SLO reached that window and every decision this policy caused. `TODO` confirm.
+**Review.** Each monthly reliability note (planned from 30 Oct 2026; none written yet) says the level each SLO reached that window and every decision this policy caused. `TODO` confirm.
 
 **Changing this policy.** Through the owner, recorded in an ADR, never in the middle of a breach to make the breach go away.
 

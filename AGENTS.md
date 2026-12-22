@@ -12,7 +12,7 @@ The owner's personal site (headline, proof items, writing, contact) plus a small
 | --- | --- |
 | `src/data/profile.ts` | All site copy. The only place to edit words. |
 | `src/pages/` | `index`, `reliability/` (dashboard, and `failures` for the full failure history; shared styles in `src/styles/dashboard.css`), `play` (Pulse run), `ludo`, `notes/` (Writing, how-this-site-is-run, postmortems), `exhibits/*`, `privacy` |
-| `src/layouts/Base.astro` | Shell, nav and wordmark, share tags, and the footer `[data-pulse]` slot |
+| `src/layouts/Base.astro` | Shell, colour tokens, the blue band (nav, plus the page title through the `head` slot), shared article styles, share tags, and the footer `[data-pulse]` slot (the homepage has a second one) |
 | `worker/index.ts` | Routes: `/api/pulse`, `/api/slo`, `/api/rum`, `/api/ludo`, pages, cron |
 | `worker/ticker.ts` | Cron: GitHub → KV snapshot, then the incident-desk signal |
 | `worker/pulse.ts` | Snapshot read, page injection (degrade open), probe endpoint |
@@ -37,7 +37,7 @@ Honesty, privacy, safety and production. An exception needs the owner's explicit
 
 - **Every figure traces to the résumé or the owner's explicit confirmation.** "Scope:" lines say what a thing is not; they come after the text, never first.
 - **Never invent** numbers, clients or testimonials. Unconfirmed copy stays marked `TODO`.
-- **No claim ahead of evidence.** The first full SLO window closed on 29 Oct 2026 with both objectives met, so "owns the pager" now has its evidence, but adding it is the owner's call; no film link until the film is published; the incident agent's suggestions are always "proposed, not applied"; never break or test Balance-Books or any live business site on purpose (ADR-008).
+- **No claim ahead of evidence.** The site does not say "owns the pager" (owner's decision, 21 Dec 2026), whatever the SLO numbers show; no film link until the film is published; the incident agent's suggestions are always "proposed, not applied"; never break or test Balance-Books or any live business site on purpose (ADR-008).
 - **The incident desk only reports, never decides** (ADR-016): the Worker sends `site_alert`/`site_recovered`; every decision after intake is the owner's command on GitHub. Never add a visitor-triggered incident path.
 - **`/api/rum` and `/api/ludo` are the only public write paths** (ADR-015, ADR-026); `POST /api/limits/ci` is an authenticated report path for the deploy pipeline only (ADR-030). Validate everything (origin, size, type, bounds, rate), store no IP, user agent or cookie. `/api/rum` is client-reported and never feeds an SLO or an alert; Ludo's SLIs are server-measured. Names and chat stay in the room and never reach telemetry. Update `/privacy` before changing what either collects.
 - **Keep personal planning out of this repo.** It is public.
