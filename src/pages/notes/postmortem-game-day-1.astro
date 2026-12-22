@@ -10,8 +10,8 @@ const issue = "https://github.com/vikiscoding/vikrant_perswebsite_incidents_aien
   title="Postmortem: game day 1 · vikrantsingh.fyi"
   description="I broke this site's scheduled job on purpose to test the incident desk end to end. Eight findings, six fixed."
 >
-  <p class="kicker"><time datetime="2026-10-01">1 October 2026</time> · Planned game day, not a real outage</p>
-  <h1>Postmortem: game day 1</h1>
+  <p slot="head" class="kicker"><time datetime="2026-10-01">1 October 2026</time> · Planned game day, not a real outage</p>
+  <h1 slot="head">Postmortem: game day 1</h1>
 
   <h2>Summary</h2>
   <p>
@@ -121,8 +121,6 @@ const issue = "https://github.com/vikiscoding/vikrant_perswebsite_incidents_aien
 </Base>
 
 <style>
-  .kicker { color: var(--muted); font-size: 0.875rem; margin: 0 0 0.5rem; }
-  h2 { font-size: 1.125rem; margin: 2.25rem 0 0.5rem; }
   .small { font-size: 0.875rem; }
   .facts { display: grid; gap: 0.35rem 1.5rem; grid-template-columns: max-content 1fr; margin: 1.25rem 0 0; font-size: 0.9375rem; }
   .facts div { display: contents; }

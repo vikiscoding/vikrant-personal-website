@@ -5,10 +5,10 @@ import Base from "../../layouts/Base.astro";
 import "../../styles/dashboard.css";
 ---
 
-<Base title="Reliability · vikrantsingh.fyi" description="Live service level objectives, error budgets and failures for vikrantsingh.fyi.">
-  <p><a href="/notes/how-this-site-is-run/">← How this site is run</a></p>
-  <h1>Reliability</h1>
-  <p>
+<Base layout="wide" title="Reliability · vikrantsingh.fyi" description="Live service level objectives, error budgets and failures for vikrantsingh.fyi.">
+  <p slot="head" class="page-back"><a href="/notes/how-this-site-is-run/">← How this site is run</a></p>
+  <h1 slot="head">Reliability</h1>
+  <p slot="head" class="deck">
     This site runs one small scheduled job and is checked from outside every 5 minutes. Below is how that is going,
     straight from its own records.
   </p>

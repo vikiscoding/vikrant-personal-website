@@ -8,6 +8,8 @@ export interface Proof {
   scope?: string;
   /** Text status chip (ADR-018): only for something a visitor can see or try right now. */
   chip?: string;
+  /** The path the work takes, in three steps, drawn at the top of the card. Every step is named in `text`. */
+  flow: string[];
   /** First link is the primary action; the rest are secondary. */
   links: { label: string; href: string }[];
 }
@@ -131,14 +133,47 @@ export const profile = {
     "I've led teams, and I build hands-on: useful systems for businesses, including my own. Delivery across 22 programs at Citi, Sev-1 operations for a 3,000-server government estate, and a site that runs on its own SLOs.",
   // Chosen 1 Oct 2026: led teams and builds hands-on; "including my own" = this site and Balance-Books.
   intro: "I've led teams, and I build hands-on: useful systems for businesses, including my own.",
-  story: [
-    "For fifteen years I've been accountable for IT services reaching people and staying up.",
-    "At Citi, through Virtusa, I ran delivery across 22 Trade and Transaction Services programs in North America, from design to go-live, including the infrastructure for all 22. Root-cause work on two trade applications brought repeat incidents down.",
-    "For the Government of Ontario, through CompuCom (2018–2021), I led a 15-person team supporting a 24x7 estate of 3,000+ servers, and was the subject-matter expert on its ServiceNow–Remedy integration. I was the person the client called on Sev-1 and Sev-2, and I ran the response through restore. We moved a large share of that volume onto automated resolution and shortened restore time by tightening the integration path and the runbooks around it.",
+  opening: "For fifteen years I've been accountable for IT services reaching people and staying up.",
+  // Figures repeat the paragraph beside them: scope only, never outcomes (owner's call, 4 Oct 2026).
+  record: [
+    {
+      org: "Citi",
+      via: "through Virtusa",
+      figures: [
+        { value: "22", label: "programs, design to go-live" },
+        { value: "2", label: "trade applications, root-cause work" },
+      ],
+      text: "At Citi, through Virtusa, I ran delivery across 22 Trade and Transaction Services programs in North America, from design to go-live, including the infrastructure for all 22. Root-cause work on two trade applications brought repeat incidents down.",
+    },
+    {
+      org: "Government of Ontario",
+      via: "through CompuCom, 2018–2021",
+      figures: [
+        { value: "3,000+", label: "servers, 24x7" },
+        { value: "15", label: "people on the team I led" },
+      ],
+      text: "For the Government of Ontario, through CompuCom (2018–2021), I led a 15-person team supporting a 24x7 estate of 3,000+ servers, and was the subject-matter expert on its ServiceNow–Remedy integration. I was the person the client called on Sev-1 and Sev-2, and I ran the response through restore. We moved a large share of that volume onto automated resolution and shortened restore time by tightening the integration path and the runbooks around it.",
+    },
   ],
+  // The opening's status panel. Schedules, not results: the live line above them comes from the heartbeat.
+  watch: {
+    heading: "This site, right now",
+    fallback: "The live status is on the reliability page.",
+    rows: [
+      { value: "5 min", label: "between checks by an outside probe" },
+      { value: "10 min", label: "between runs of its scheduled job" },
+      { value: "2", label: "service level objectives, in public" },
+    ],
+    link: { label: "Open live reliability", href: "/reliability/" },
+  },
   principles: {
     lead: "What I hold a team to.",
-    text: "Work isn't done without tests, monitoring, a way to roll back, and a named person who gets paged. Status means remaining work and risks, not percent complete. When something breaks at 3 a.m., I pick up. When something breaks, the people affected hear the truth first, and the fix changes what happens next time.",
+    points: [
+      "Work isn't done without tests, monitoring, a way to roll back, and a named person who gets paged.",
+      "Status means remaining work and risks, not percent complete.",
+      "When something breaks at 3 a.m., I pick up.",
+      "When something breaks, the people affected hear the truth first, and the fix changes what happens next time.",
+    ],
   },
   aim: {
     lead: "What I'm building toward.",
@@ -183,8 +218,6 @@ export const profile = {
     email: "mailto:contact@vikrantsingh.fyi" as string | null,
     medium: "https://medium.com/@svikrant" as string | null,
     github: "https://github.com/vikiscoding" as string | null,
-    // Web copy: mobile number and personal Gmail removed; contact@vikrantsingh.fyi only.
-    resume: "/resume.pdf" as string | null,
   },
   // "Proof you can open" (ADR-022, ADR-023). Pulse run (client-side signal) and Ludo (server-side interaction latency,
   // ADR-026) are folded into the reliability item, so the proof stays at four items.
@@ -192,6 +225,7 @@ export const profile = {
   proof: [
     {
       title: "This site's reliability",
+      flow: ["Scheduled job", "Outside probe", "Error budget"],
       chip: "Live",
       text: "Two service level objectives with live error budgets; an outside probe checks the site every five minutes. Two small games feed it real traffic: a 30-second runner measures what the browser experiences, and a multiplayer Ludo game measures how long every move takes on the server. I break it on purpose and publish what I find, and when a load test of my own took part of it down, I wrote that up too.",
       links: [
@@ -203,6 +237,7 @@ export const profile = {
     },
     {
       title: "Incident desk",
+      flow: ["Alert", "AI proposes", "A person decides"],
       chip: "Live",
       text: "Real alerts from this site go to an AI that proposes triage and drafts updates. Drafts are never sent; resolving and closing are always a person's call, and since 1 Oct 2026 so is priority, in public GitHub issues. If the model is down, the incident record still works.",
       scope: "a Python engine running one site's incidents, not ServiceNow.",
@@ -218,6 +253,7 @@ export const profile = {
       // band and "where to tighten first"; the contact link carries the score, band and gaps, and the contact page
       // attaches them to the enquiry; Turnstile + /api/contact; MX via Cloudflare Email Routing. Never break it on purpose (ADR-008).
       title: "Balance-Books",
+      flow: ["Six questions", "Score out of 12", "What to tighten first"],
       chip: "Live",
       text: "A live bookkeeping site with a CRA readiness check: six questions, a score out of 12, and the areas to tighten first. If the visitor asks to talk, the contact form arrives with their score and gaps attached, so the context isn't lost. Bot protection with Cloudflare Turnstile, a serverless contact API, and business email through Cloudflare Email Routing.",
       scope: "a small business site; the check is a self-assessment, not tax advice.",
@@ -228,6 +264,7 @@ export const profile = {
     },
     {
       title: "Atlas Flow",
+      flow: ["Web form", "Server-side validation", "SharePoint row"],
       text: "A live TypeScript/Node write path: web form, server-side validation, then a row written to SharePoint in production.",
       scope: "a marketing site, not a system with millions of members.",
       links: [{ label: "Open the live site", href: "https://atlasflowgroup.com" }],

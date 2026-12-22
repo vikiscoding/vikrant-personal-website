@@ -6,8 +6,8 @@ import { formatDate, siteNotes, writing } from "../../data/profile";
 ---
 
 <Base title="Writing · vikrantsingh.fyi" description="Notes from running this site, then essays on AI in operations: gated agents, review at scale, and owning the change.">
-  <h1>Writing</h1>
-  <p>Notes from running this site, then short essays on putting AI into operations without losing who decides.</p>
+  <h1 slot="head">Writing</h1>
+  <p slot="head" class="deck">Notes from running this site, then short essays on putting AI into operations without losing who decides.</p>
 
   <h2 class="section">Notes</h2>
   <ol class="posts">
@@ -44,15 +44,22 @@ import { formatDate, siteNotes, writing } from "../../data/profile";
 </Base>
 
 <style>
-  .section { font-size: 1rem; margin: 2.25rem 0 0; }
-  .posts { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 1.75rem; }
-  .posts h3 { font-size: 1.0625rem; margin: 0; line-height: 1.35; font-weight: 650; }
+  .section, .also { margin: 3.5rem 0 0; }
+  .section:first-child { margin-top: 0; }
+  .posts { list-style: none; padding: 0; margin: 1rem 0 0; }
+  .posts li { display: grid; grid-template-columns: 7.5rem 1fr; column-gap: 1.25rem; padding: 1.35rem 0; border-top: 1px solid var(--line); }
+  .posts li > * { grid-column: 2; }
+  .posts h3 { font-size: 1.1875rem; margin: 0; line-height: 1.35; font-weight: 650; }
   .posts h3 a { color: var(--fg); text-decoration: none; }
   .posts h3 a:hover { text-decoration: underline; }
-  .posts p { margin: 0.2rem 0; }
-  .meta { font-size: 0.875rem; }
-  .claim { font-style: italic; }
-  .also { font-size: 1rem; margin: 3rem 0 0.5rem; }
+  .posts p { margin: 0.35rem 0 0; }
+  .posts li > .meta { grid-column: 1; grid-row: 1; margin: 0.2rem 0 0; font-size: 0.875rem; }
+  .posts p:last-child { font-size: 0.9375rem; }
   .onsite { padding-left: 1.1rem; }
   .onsite li { margin: 0.4rem 0; }
+  @media (max-width: 560px) {
+    .posts li { grid-template-columns: 1fr; }
+    .posts li > * { grid-column: 1; }
+    .posts li > .meta { margin: 0 0 0.25rem; }
+  }
 </style>
