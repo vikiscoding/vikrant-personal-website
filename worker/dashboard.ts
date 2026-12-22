@@ -12,6 +12,11 @@ import type { ExpiryStatus, LimitsView, TicketView } from "./limits";
 
 export type DashboardMode = "off" | "auto" | "on";
 export const WINDOW_DAYS = 30;
+/**
+ * Day 0 of the SLO clock (docs/runbook.md). A constant, because the 30-day window the page reads cannot tell its own
+ * age: its first day is never more than 29 days back. Inferring it kept the burn-down hidden from 30 Oct to 21 Dec 2026.
+ */
+const DAY_ZERO = "2026-09-30";
 
 export function dashboardMode(env: Env): DashboardMode {
   return env.DASHBOARD_MODE === "on" || env.DASHBOARD_MODE === "auto" ? env.DASHBOARD_MODE : "off";
@@ -165,7 +170,7 @@ function strip(days: DayRow[], now: number): string {
 
 /**
  * Error budget burn-down: budget left at the end of each day of the window, per objective. Shown from the day the
- * "Collecting data" banner names as the first full window (first recorded day + 30: 30 Oct 2026 here), by age rather
+ * "Collecting data" banner names as the first full window (Day 0 + 30: 30 Oct 2026), by age rather
  * than by days with data, so one empty day cannot hold it back. Before that, a half-empty chart would read as a trend
  * that does not exist yet (no claim ahead of evidence). Drawn from the same daily rows as the strip; a day with no
  * data breaks the line rather than being joined across.
@@ -610,8 +615,9 @@ export function renderDashboard(
   runs: RunsRecord | null = null,
 ): string {
   const firstDay = win.days[0]?.day;
-  const daysWithData = new Set(win.days.map((d) => d.day)).size;
-  const young = firstDay && daysWithData < WINDOW_DAYS ? collecting(firstDay, now, copy !== null) : "";
+  // The banner and the burn-down swap on one condition, so the page never shows both or neither.
+  const fullWindow = localDay(now) >= addDays(DAY_ZERO, WINDOW_DAYS);
+  const young = firstDay && !fullWindow ? collecting(DAY_ZERO, now, copy !== null) : "";
   // One-line summary (ADR-018): the answer before the evidence.
   const fresh = pulse?.state === "fresh";
   const failing = fresh && (desk?.failures ?? 0) > 0;
@@ -638,7 +644,7 @@ export function renderDashboard(
     ${liveCard(pulse, now, desk)}
     <div class="dash-grid">${sloCard(win, "pulse")}${sloCard(win, "ticker")}</div>
     ${strip(win.days, now)}
-    ${firstDay && firstDay <= addDays(localDay(now), -WINDOW_DAYS) ? burnDown(win.days, now) : ""}
+    ${firstDay && fullWindow ? burnDown(win.days, now) : ""}
     ${speed(win.days, now)}
     ${failures(win.events)}
     ${limits ? limitsSection(limits, now) : ""}
