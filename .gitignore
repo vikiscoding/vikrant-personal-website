@@ -4,7 +4,10 @@ dist/
 .wrangler/
 .dev.vars
 
-# Original résumé copies with private contact details. Only public/resume.pdf (the web copy) is published.
+# Machine-only notes for coding agents (paths outside this repository)
+CLAUDE.local.md
+
+# Résumé copies with private contact details. No résumé is published on the site (since 21 Dec 2026).
 /resume.pdf
 /*_Resume_Site.pdf
 

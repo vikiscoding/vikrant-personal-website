@@ -36,13 +36,13 @@ Last updated: 21 Dec 2026 (visual pass; the rest as of 10 Oct 2026). The site is
 
 ## Pending
 
-- **Visual pass (21 Dec 2026):** a deep-blue band holds the nav and every page title (`head` slot in `Base.astro`); cooler palette in both colour schemes; homepage opening with a live status panel (a second `[data-pulse]` slot, filled by the same Worker code as the footer) and a heartbeat trace; experience figures (scope only), principles as four points, a three-step flow on each proof card, latest three posts, contact band; wider, quieter dashboard. Fonts, nav and the four proof items unchanged. Confirm on the live site that the homepage panel shows the live status line; regenerate `og.png` to match.
+- **Visual redesign (ADR-034), live since 21 Dec 2026 (`69bbc85`), phone pass after it:** checked at 320 to 1280 px in a desktop browser. A real phone and a full Ludo game on it are not yet checked.
 - **Page analytics (ADR-032):** built 9 Nov 2026; the built pages carry the tag once and `astro dev` does not. A first visit and both events seen in the Umami dashboard are not yet verified.
 - **Low-priority tickets (ADR-031), live since 10 Oct 2026 (`1145d49`):** the reminder list says "Not reported yet" until the next daily `limits` run; the failed-runs list says "Not read yet" until the first scheduled run at the top of an hour. Both seen working only on `wrangler dev` so far; confirm on the live page after those runs.
 
 - **Game day 2** (run 2 Oct 2026): write its record in `docs/gamedays/` from the template, including whether the alert reached the owner.
 - **Error budget policy:** drafted in `docs/slo.md`; every threshold is `TODO` for the owner. Not adopted, and no page says the site follows it.
-- **30 Oct 2026:** the first full SLO window; the burn-down appears; the first monthly reliability note.
+- **First full SLO window (30 Sep to 29 Oct 2026): both objectives met.** Outside probe 99.95% (4 failures of 8,400, objective 99%); scheduled job 99.72% (13 of 4,789, objective 98%), read from `/api/slo?days=90` on 21 Dec 2026 and stated on *How this site is run*. The first monthly reliability note is still to be written.
 - **Finding 9 follow-up:** a stored count of readings rebuilt from logs, per day and source (roadmap).
 - **Load tests** stay off until the dev Worker has its own account or a paid plan: the Free plan's daily allowances are shared by production and dev (incident finding 2).
 - **Alert mailbox** near capacity (game day 1, finding 7).
