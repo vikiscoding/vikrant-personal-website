@@ -26,7 +26,7 @@ The owner's personal site (headline, proof items, writing, contact) plus a small
 | `worker/capacity.ts` | Free-tier capacity: detect refusals, the next reset time (pages say so plainly; never an incident) |
 | `worker/backfill.ts`, `worker/backfill-parse.ts` | Ledger backfill from Workers Logs after an outage (ADR-028); the parser is pure and unit-testable |
 | `worker/ludo/`, `src/pages/ludo.astro` | Ludo, the server-path latency testbed (ADR-026): `engine.ts` (pure, seeded rules), `room.ts` (one Durable Object per room), `route.ts` (WebSocket upgrade), `telemetry.ts` (event schema). Doc: `docs/ludo-telemetry.md` |
-| `scripts/` | Brand-asset generator; `check-dashboard.mjs` (dashboard checks, run by `npm run check`) |
+| `scripts/` | Brand-asset generator; `check-dashboard.mjs` (dashboard checks, run by `npm run check`); `check-css.mjs` (the built CSS stays readable by older browsers, run by `npm run build`) |
 | `docs/` | Status, roadmap, ADRs, SLOs, runbook, game days, incidents, templates |
 
 ## Rules
