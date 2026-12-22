@@ -27,11 +27,14 @@ const row = (day, source, bad) => {
   const total = source === "pulse" ? 288 : 144;
   return { day, source, total, good: total - bad, bad, slow_good: 0, overflow: 0, p50_ms: 50, p95_ms: 100, max_ms: 200 };
 };
-/** A window whose first recorded day is `firstBack` days before `now`, with `bad` failures per day and source. */
+/**
+ * A window as the ledger returns it: today and at most the 29 days before (`SliLedger.read(30)`), never a 31st. Fixtures
+ * that held one hid the burn-down's bug until 21 Dec 2026. `firstBack`: how many days back the first record is.
+ */
 function window(now, firstBack, bad = () => 0, skip = new Set()) {
   const today = localDay(now);
   const days = [];
-  for (let i = firstBack; i >= 0; i--) {
+  for (let i = Math.min(firstBack, 29); i >= 0; i--) {
     if (skip.has(i)) continue;
     days.push(row(addDays(today, -i), "pulse", bad(i, "pulse")), row(addDays(today, -i), "ticker", bad(i, "ticker")));
   }
@@ -54,24 +57,25 @@ function check(name, fn) {
   console.log(`ok - ${name}`);
 }
 
-// No claim ahead of evidence: the burn-down appears on the day the collecting banner names (first recorded day + 30),
+// No claim ahead of evidence: the burn-down replaces the collecting banner on the day the banner names (Day 0 + 30),
 // at local midnight in Toronto (ADR-014), and not a minute before.
+const hasBanner = (html) => html.includes('class="dash-collecting"');
 check("burn-down hidden before the first full window, shown from its first day", () => {
   const before = Date.parse("2026-10-30T03:59:00Z"); // 29 Oct, 23:59 EDT
   const after = Date.parse("2026-10-30T04:01:00Z"); // 30 Oct, 00:01 EDT
-  const first = (now) => {
-    const w = window(now, 0);
-    w.days.unshift(row("2026-09-30", "pulse", 0));
-    return w;
-  };
-  assert.equal(hasChart(render(first(before), before)), false);
-  assert.equal(hasChart(render(first(after), after)), true);
+  const early = render(window(before, 29), before);
+  const full = render(window(after, 30), after);
+  assert.deepEqual([hasChart(early), hasBanner(early)], [false, true]);
+  assert.deepEqual([hasChart(full), hasBanner(full)], [true, false]);
 });
 
-// By age, not by days with data: one empty day must not hold the chart back.
-check("a day without data does not delay the burn-down", () => {
+// By age, not by days with data: an empty day must not hide the chart or bring the banner back, wherever it falls.
+check("a day without data does not hide the burn-down", () => {
   const now = Date.parse("2026-11-10T16:00:00Z");
-  assert.equal(hasChart(render(window(now, 30, undefined, new Set([12])), now)), true);
+  for (const empty of [12, 29]) {
+    const html = render(window(now, 30, undefined, new Set([empty])), now);
+    assert.deepEqual([hasChart(html), hasBanner(html)], [true, false], `empty day ${empty} back`);
+  }
 });
 
 // The chart and the SLO cards are drawn from the same records, so they must never disagree.
