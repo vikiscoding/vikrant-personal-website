@@ -28,7 +28,7 @@ One page. For 3 a.m. Read top to bottom.
 | Type | Keyword: `GET https://vikrantsingh.fyi/api/pulse`, **down when `"state":"fresh"` is absent**. Chosen over an HTTP check because the free plan forces 3xx to count as "up" |
 | Interval | 5 min (about 8,640 checks per 30 days) |
 | Alert | Email + UptimeRobot app push, **on the first failed check, no repeat**. "Notify after N failures" is a paid feature; the 35-min staleness window already absorbs one or two missed ticks |
-| Clock | Running since **Day 0 = 30 Sep 2026**. First 30-day window closes **30 Oct 2026**: save the 30-day uptime % then |
+| Clock | Running since **Day 0 = 30 Sep 2026**. The first 30-day window (30 Sep to 29 Oct 2026) met both objectives by the site's own records ([slo.md](slo.md)); the outside monitor's own 30-day figure for it is not recorded here |
 | Alert path verified | 30 Sep 2026, 02:50 a.m. ET: a real 503 → DOWN email received within one check. The UptimeRobot "up for …" figure counts paused time; judge uptime by the 30-day %, not that counter |
 
 SLO-1 for a 30-day window = the monitor's 30-day uptime %. Export or screenshot it at each window end: the free plan's history retention is limited, so the report must not depend on it.

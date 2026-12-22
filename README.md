@@ -17,7 +17,7 @@ A personal site, **operated in public**. A static page on a CDN almost never fai
  github.com/vikiscoding/vikrant_perswebsite_incidents_aiengine   SLI ledger (Durable Object)
 ```
 
-- **Pages** are static HTML (Astro) served by one Cloudflare Worker, which fills the footer with "Last shipped · build status · checked N min ago". If anything dynamic fails, the page still serves (degrade open).
+- **Pages** are static HTML (Astro) served by one Cloudflare Worker, which fills the footer, and a status panel on the homepage, with "Last shipped · build status · checked N min ago". If anything dynamic fails, the page still serves (degrade open).
 - **`/api/pulse`** returns 200 while the snapshot is under 35 minutes old. An outside probe checks it every 5 minutes; that is SLO-1.
 - **The SLI ledger** records every scheduled run, probe hit, page view and game event: failures in full, successes counted. The [dashboard](https://vikrantsingh.fyi/reliability/) and `/api/slo` read it. If it cannot be written (for example, the free tier's daily allowance runs out), every event is still in Workers Logs and the missed ones are rebuilt from there on the next healthy run.
 - **The incident desk:** after two failed runs, the Worker raises an incident in the [incident engine](https://github.com/vikiscoding/vikrant_perswebsite_incidents_aiengine). An AI proposes triage and drafts that are never sent; every later step is a human command on a GitHub Issue.
