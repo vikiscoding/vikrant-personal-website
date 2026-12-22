@@ -253,7 +253,8 @@ const latest = [
     .card-body { padding: 1.25rem; }
   }
   @media (max-width: 480px) {
-    .contact { column-gap: 0.95rem; }
-    .button { padding-inline: 0.9rem; }
+    /* The address takes its own row; the profiles share the next one. */
+    .contact { display: grid; grid-template-columns: auto auto 1fr; gap: 0.9rem 1.25rem; }
+    .button { grid-column: 1 / -1; justify-self: start; }
   }
 </style>
