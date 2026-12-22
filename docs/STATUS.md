@@ -2,7 +2,7 @@
 
 What is live, what is verified, what is pending. Rewrite this file at the end of every working session to match reality; replace, do not append.
 
-Last updated: 21 Dec 2026. The site is feature-complete (see the note *This site as a product*); changes from here come from operating it.
+Last updated: 22 Dec 2026. The site is feature-complete (see the note *This site as a product*); changes from here come from operating it.
 
 ## Live
 
@@ -36,6 +36,7 @@ Last updated: 21 Dec 2026. The site is feature-complete (see the note *This site
 - First full SLO window (30 Sep to 29 Oct 2026): both objectives met by the site's own records, 99.95% of outside checks (objective 99%) and 99.72% of scheduled runs (objective 98%). Figures in `docs/slo.md`; stated on *How this site is run*.
 - Low-priority tickets (ADR-031): both lists read live on `/reliability/` on 21 Dec 2026, the reminders as of that day's `limits` run and the failed runs as of that hour.
 - Redesign (ADR-034): every page free of sideways scroll at 320, 390, 768 and 1280 px; text colours at 4.5:1 or better; most pages read at 390 px in a desktop browser.
+- Older browsers (22 Dec 2026): the build now writes CSS that browsers from about 2020 can read, after a Galaxy S8+ showed the homepage headline one letter wide. Reproduced and checked in a simulation of older Chrome; not yet seen on that phone.
 
 ## Pending
 
